@@ -18,7 +18,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .serif{font-family:var(--serif);font-weight:500}
 .cap{font:500 11px/1.4 "Instrument Sans",var(--sans);letter-spacing:.14em;text-transform:uppercase}
 /* 上の帯 */
-.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;mix-blend-mode:difference;color:#fff}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;color:var(--ink);pointer-events:none}.bar a{pointer-events:auto}.bar b{transition:opacity .4s}.bar.cov b{opacity:0}.bar{transition:background .3s}.bar:not(.cov){background:var(--paper);border-bottom:1px solid var(--line)}
 .bar .cap a{text-decoration:none;margin-left:14px;opacity:.55}.bar .cap a.on{opacity:1;border-bottom:1px solid}
 .bar b{font:400 20px/1 "Instrument Serif",serif;letter-spacing:.02em}
 /* 表紙 */
@@ -80,7 +80,7 @@ a{color:inherit}img{display:block;max-width:100%}
 /* 色 */
 #colors{padding:18vh 5vw 14vh}
 #colors .intro{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:6vh}
-#colors h2{margin:0;font:400 clamp(40px,7vw,96px)/.95 var(--serif)}
+#colors h2{margin:0;font:400 clamp(34px,4.6vw,72px)/.95 var(--serif)}@media(max-width:360px){:lang(ja) #colors h2,:lang(ja) #back h2{font-size:32px}}:lang(ja) h2,:lang(ja) .verdict,:lang(ja) .card.txt p{word-break:keep-all;overflow-wrap:anywhere}
 #colors p{margin:0;max-width:30em;color:#3d3a35}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .chip{background:#fff;padding:10px 10px 14px;box-shadow:0 1px 0 var(--line);transform:translateY(30px);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}
@@ -199,7 +199,7 @@ ja: {
  colH: "似合う色は、<br>もう持っている。", colP: "自撮りに色の布を当てて、5回見比べるだけ。似合う色のタイプが分かって、手持ちのどの服が似合うかも、ひと目で分かる。",
  buyH: "Before You Buy", buyS: "03 — 買う前",
  b1: "そのシャツ", b1v: "似た服 2着", b2: "そのニット", b2v: "似た服 1着", b3: "その白シャツ", b3v: "新しく 48通り",
- verdict: "買う前に、写真を1枚。<em>もう持っている服</em>と、<br>増えるコーデの数を教えてくれる。",
+ verdict: "買う前に、写真を1枚。<em>もう持っている服</em>と、増えるコーデの数を、教えてくれる。",
  backH: "今日から、<br>手持ちの服で。", backS: "アプリのインストールは不要。写真はスマホの外に出ません。無料ではじめられます。", go: "無料ではじめる",
  photos: "写真：Unsplash —"
 },
@@ -260,12 +260,13 @@ document.querySelector(".chips").innerHTML = CH.map(([c, en, ja], i) => `<div cl
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const cover = document.getElementById("cover"), mast = cover.querySelector(".mast"), cimg = cover.querySelector(".cphoto img"), lines = [...cover.querySelectorAll(".lines p")];
+const bar = document.querySelector(".bar"), cover = document.getElementById("cover"), mast = cover.querySelector(".mast"), cimg = cover.querySelector(".cphoto img"), lines = [...cover.querySelectorAll(".lines p")];
 const closet = document.getElementById("closet"), track = closet.querySelector(".track");
 const week = document.getElementById("week"), words = [...document.querySelectorAll("#letter .w")], letter = document.getElementById("letter");
 function frame() {
   const pc = prog(cover);
-  if (!still) { mast.style.transform = `translate3d(0,${-pc * 18}svh,0)`; cimg.style.transform = `scale(${1.12 - pc * 0.12})`; }
+  if (!still) cimg.style.transform = `scale(${1.08 - pc * 0.08})`;
+  bar.classList.toggle("cov", cover.getBoundingClientRect().bottom > 80);
   lines.forEach((l, i) => { const o = clamp(1 - (pc - 0.1 - i * 0.12) / 0.25); l.style.opacity = o; });
   const lr = letter.getBoundingClientRect(), lp = clamp((innerHeight * 0.85 - lr.top) / (lr.height * 0.7));
   words.forEach((w, i) => w.classList.toggle("on", lp > (i + 0.5) / words.length || still));
@@ -275,7 +276,11 @@ function frame() {
 }
 let ticking = false;
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); } }, { passive: true });
-addEventListener("resize", frame); frame();
+// 題字を横幅ぴったりに合わせる（フォントが変わってもはみ出さない）
+const h1 = mast.querySelector("h1");
+function fit() { h1.style.fontSize = ""; const w = h1.scrollWidth, max = Math.min(innerWidth * 0.94, 1400); if (w > max) h1.style.fontSize = (parseFloat(getComputedStyle(h1).fontSize) * max / w) + "px"; }
+fit(); if (document.fonts) document.fonts.ready.then(fit);
+addEventListener("resize", () => { fit(); frame(); }); frame();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: 0.25 });
 document.querySelectorAll(".rv,.chip,.tri figure").forEach(el => io.observe(el));
 })();
