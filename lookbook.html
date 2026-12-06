@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CLOSET.AI — Issue 01</title>
+<meta name="description" content="手持ちの服だけで、毎日のコーデを。CLOSET.AI">
+<meta name="theme-color" content="#f2f0eb">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{--paper:#f2f0eb;--ink:#141414;--mute:#77736b;--line:#d9d5cc;--serif:"Instrument Serif","Shippori Mincho",serif;--sans:"Instrument Sans","Zen Kaku Gothic New",system-ui,sans-serif}
+:lang(ja){--serif:"Shippori Mincho","Instrument Serif",serif;--sans:"Zen Kaku Gothic New","Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img{display:block;max-width:100%}
+.serif{font-family:var(--serif);font-weight:500}
+.cap{font:500 11px/1.4 "Instrument Sans",var(--sans);letter-spacing:.14em;text-transform:uppercase}
+/* 上の帯 */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;mix-blend-mode:difference;color:#fff}
+.bar .cap a{text-decoration:none;margin-left:14px;opacity:.55}.bar .cap a.on{opacity:1;border-bottom:1px solid}
+.bar b{font:400 20px/1 "Instrument Serif",serif;letter-spacing:.02em}
+/* 表紙 */
+#cover{position:relative;height:190vh}
+#cover .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.mast{position:absolute;left:0;right:0;top:7svh;text-align:center;z-index:3;pointer-events:none}
+.mast h1{margin:0;font:400 clamp(72px,21vw,300px)/.82 "Instrument Serif",serif;letter-spacing:-.035em;white-space:nowrap}
+.mast .meta{display:flex;justify-content:space-between;max-width:min(1100px,92vw);margin:14px auto 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0}
+.cphoto{position:absolute;left:50%;bottom:0;width:min(560px,78vw);height:72svh;transform:translateX(-50%);overflow:hidden;z-index:1}
+.cphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform-origin:50% 80%}
+.lines{position:absolute;inset:0;z-index:4;pointer-events:none}
+.lines p{position:absolute;margin:0;font:400 clamp(17px,2vw,26px)/1.25 var(--serif);max-width:15em}
+.lines p small{display:block;font:500 10px/1.4 "Instrument Sans",var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;color:var(--mute)}
+.l1{left:4vw;top:42svh}.l2{right:4vw;top:52svh;text-align:right}.l3{left:4vw;bottom:8svh}
+@media(max-width:700px){.l1{left:5vw;top:auto;bottom:22svh;background:var(--paper);padding:8px 10px}.l2{display:none}.l3{left:5vw;bottom:6svh;background:var(--paper);padding:8px 10px}.cphoto{width:88vw;height:66svh}}
+/* 手紙 */
+#letter{min-height:120svh;display:grid;place-items:center;padding:20vh 7vw}
+#letter p{margin:0;max-width:16em;text-align:center;font:400 clamp(30px,5.4vw,74px)/1.18 var(--serif);letter-spacing:-.01em}
+#letter .w{opacity:.12;transition:opacity .5s}#letter .w.on{opacity:1}
+#letter .by{display:block;margin-top:36px;text-align:center;color:var(--mute)}
+/* クローゼット（横に流れる） */
+#closet{position:relative;height:340vh}
+#closet .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.sechead{display:flex;justify-content:space-between;align-items:end;padding:0 5vw 22px;border-bottom:1px solid var(--line);margin:0 5vw 0 5vw;padding-left:0;padding-right:0}
+.sechead h2{margin:0;font:400 clamp(34px,5vw,64px)/1 var(--serif)}
+.track{display:flex;gap:3vw;padding:28px 5vw 0;will-change:transform}
+.card{flex:none;width:min(62vw,620px)}
+.card .ph{aspect-ratio:3/2;overflow:hidden;background:#e9e7e2}.card img{width:100%;height:100%;object-fit:cover}
+.card .cr{display:flex;justify-content:space-between;gap:12px;margin-top:10px;border-top:1px solid var(--ink);padding-top:8px}
+.card .cr span:last-child{color:var(--mute)}
+.card.txt{width:min(70vw,460px);align-self:center}
+.card.txt p{margin:0 0 14px;font:400 clamp(22px,2.6vw,34px)/1.3 var(--serif)}
+.card.txt .n{font:400 clamp(60px,9vw,120px)/1 "Instrument Serif",serif;display:block;margin-bottom:10px}
+@media(max-width:700px){.card{width:82vw}.card.txt{width:78vw}}
+/* 1週間 */
+#week{position:relative;height:760vh}
+#week .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr minmax(0,min(46vw,560px));gap:4vw;align-items:center;padding:70px 5vw 30px}
+.wk-l{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:4vh 0}
+.wk-top{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.day{font:400 clamp(80px,15vw,220px)/.85 "Instrument Serif",serif;letter-spacing:-.03em}
+.day i{font-style:italic}
+.wx{margin-top:12px;color:var(--mute)}
+.credits{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.credits li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.credits li span:last-child{font-family:var(--serif);font-size:17px;font-style:italic}
+.credits li.tot{border-bottom:1px solid var(--ink);font-weight:600}.credits li.tot span:last-child{font-style:normal;font-size:22px}
+.wk-r{position:relative;height:min(78svh,760px)}
+.wk-r figure{position:absolute;inset:0;margin:0;overflow:hidden;clip-path:inset(100% 0 0 0);background:#e9e7e2}
+.wk-r figure.on{clip-path:inset(0 0 0 0)}
+.wk-r img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.wk-r figcaption{position:absolute;left:0;right:0;bottom:-26px;color:var(--mute)}
+.dots{display:flex;gap:6px;margin-top:14px}.dots i{flex:1;height:2px;background:var(--line)}.dots i.on{background:var(--ink)}
+@media(max-width:800px){#week .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:12px;padding:64px 5vw 18px}
+ .wk-l{padding:0;display:block}.wk-top{margin-bottom:8px}.day{font-size:clamp(56px,18vw,96px)}.credits{display:none}.wx{margin:4px 0 0}
+ .wk-r{height:auto;min-height:0}.wk-r figcaption{bottom:auto;top:calc(100% + 6px)}
+ .mcred{display:block!important;position:absolute;left:0;right:0;bottom:0;padding:12px;background:linear-gradient(transparent,#141414b3);color:#fff;font-size:13px}
+ .mcred b{font-family:var(--serif);font-weight:400;font-size:20px}}
+.mcred{display:none}
+/* 色 */
+#colors{padding:18vh 5vw 14vh}
+#colors .intro{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:6vh}
+#colors h2{margin:0;font:400 clamp(40px,7vw,96px)/.95 var(--serif)}
+#colors p{margin:0;max-width:30em;color:#3d3a35}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.chip{background:#fff;padding:10px 10px 14px;box-shadow:0 1px 0 var(--line);transform:translateY(30px);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.chip.on{transform:none;opacity:1}
+.chip i{display:block;aspect-ratio:4/5}.chip b{display:block;margin-top:10px;font:400 20px/1.1 var(--serif)}.chip span{color:var(--mute);font-size:12px}
+@media(max-width:700px){#colors .intro{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,1fr)}}
+/* 買う前 */
+#buy{padding:14vh 5vw;border-top:1px solid var(--line)}
+#buy .sechead{margin:0 0 30px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.tri figure{margin:0}.tri .ph{aspect-ratio:4/5;overflow:hidden;background:#e9e7e2}.tri img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}.tri figure.on img{transform:none}
+.tri figcaption{margin-top:10px;display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:8px}
+.tri figcaption b{font:400 18px/1.2 var(--serif)}
+.verdict{margin-top:6vh;font:400 clamp(26px,3.6vw,46px)/1.25 var(--serif);max-width:20em}
+.verdict em{font-style:italic;border-bottom:1px solid}
+@media(max-width:700px){.tri{grid-template-columns:1fr 1fr}.tri figure:last-child{display:none}}
+/* 裏表紙 */
+#back{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;border-top:1px solid var(--ink)}
+#back .ph{position:relative;overflow:hidden}#back img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#back .cta{padding:6vh 5vw 5vh;display:grid;grid-template-columns:1fr auto;gap:4vw;align-items:end}
+#back h2{margin:0;font:400 clamp(46px,8vw,120px)/.9 var(--serif);letter-spacing:-.02em}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:18px 34px;font:500 13px/1 "Instrument Sans",var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:#000}
+.sub{margin-top:12px;color:var(--mute)}
+@media(max-width:700px){#back .cta{grid-template-columns:1fr}}
+footer{padding:28px 5vw 40px;color:var(--mute);font-size:11px;line-height:1.8;border-top:1px solid var(--line)}
+footer a{color:var(--mute)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.chip{opacity:1;transform:none;transition:none}.wk-r figure{transition:none}#letter .w{opacity:1}}
+</style>
+</head>
+<body>
+<div class="bar"><b>CLOSET.AI</b><span class="cap"><a href="?lang=ja" data-l="ja">JA</a><a href="?lang=en" data-l="en">EN</a></span></div>
+
+<section id="cover">
+  <div class="stick">
+    <div class="mast"><h1>CLOSET.AI</h1><div class="meta cap"><span data-t="issue"></span><span data-t="season"></span><span>¥0</span></div></div>
+    <div class="cphoto"><img data-ph="1776273920158-510b171e936f" data-w="1100" alt=""></div>
+    <div class="lines">
+      <p class="l1"><small data-t="cl1s"></small><span data-t="cl1"></span></p>
+      <p class="l2"><small data-t="cl2s"></small><span data-t="cl2"></span></p>
+      <p class="l3"><small data-t="cl3s"></small><span data-t="cl3"></span></p>
+    </div>
+  </div>
+</section>
+
+<section id="letter"><div><p data-t="letter" data-words></p><span class="by cap" data-t="letterBy"></span></div></section>
+
+<section id="closet">
+  <div class="stick">
+    <div class="sechead"><h2 data-t="closetH"></h2><span class="cap" data-t="closetS"></span></div>
+    <div class="track">
+      <div class="card txt"><span class="n">01</span><p data-t="closetP"></p><span class="cap" data-t="closetC"></span></div>
+      <div class="card"><div class="ph"><img data-ph="1666358062771-c806651d3bf7" data-w="1100" alt=""></div><div class="cr cap"><span data-t="r1"></span><span>4</span></div></div>
+      <div class="card"><div class="ph"><img data-ph="1666358061695-14d15f16376f" data-w="1100" alt=""></div><div class="cr cap"><span data-t="r2"></span><span>2</span></div></div>
+      <div class="card"><div class="ph"><img data-ph="1666358060494-8b676cc94be7" data-w="1100" alt=""></div><div class="cr cap"><span data-t="r3"></span><span>2</span></div></div>
+      <div class="card txt"><span class="n">216</span><p data-t="closetP2"></p><span class="cap" data-t="closetC2"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="week">
+  <div class="stick">
+    <div class="wk-l">
+      <div><div class="wk-top cap"><span data-t="weekH"></span><span data-t="weekS"></span></div>
+        <div class="day"></div><div class="wx cap"></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <ul class="credits"></ul>
+    </div>
+    <div class="wk-r"></div>
+  </div>
+</section>
+
+<section id="colors">
+  <div class="intro"><h2 class="rv" data-t="colH" data-html></h2><p class="rv" data-t="colP"></p></div>
+  <div class="chips"></div>
+</section>
+
+<section id="buy">
+  <div class="sechead"><h2 data-t="buyH"></h2><span class="cap" data-t="buyS"></span></div>
+  <div class="tri">
+    <figure><div class="ph"><img data-ph="1761896898277-5141377f2a12" data-w="700" alt=""></div><figcaption class="cap"><span data-t="b1"></span><b data-t="b1v"></b></figcaption></figure>
+    <figure><div class="ph"><img data-ph="1761896904104-334cad0f5d3b" data-w="700" alt=""></div><figcaption class="cap"><span data-t="b2"></span><b data-t="b2v"></b></figcaption></figure>
+    <figure><div class="ph"><img data-ph="1761896902115-49793a359daf" data-w="700" alt=""></div><figcaption class="cap"><span data-t="b3"></span><b data-t="b3v"></b></figcaption></figure>
+  </div>
+  <p class="verdict rv" data-t="verdict" data-html></p>
+</section>
+
+<section id="back">
+  <div class="ph"><img data-ph="1666358065297-18e26b09887b" data-w="1800" alt=""></div>
+  <div class="cta"><div><h2 data-t="backH" data-html></h2><p class="sub" data-t="backS"></p></div><a class="btn" href="./#studio" data-t="go"></a></div>
+</section>
+
+<footer><span data-t="photos"></span> <span id="credits"></span></footer>
+
+<script>
+(() => {
+const q = new URLSearchParams(location.search).get("lang");
+const L = q || (localStorage.getItem("lb.lang")) || ((navigator.language || "ja").startsWith("ja") ? "ja" : "en");
+try { localStorage.setItem("lb.lang", L); } catch (e) {}
+document.documentElement.lang = L;
+document.querySelectorAll(".bar a").forEach(a => a.classList.toggle("on", a.dataset.l === L));
+const T = {
+ja: {
+ issue: "Issue 01", season: "Winter 2026",
+ cl1s: "今週の特集", cl1: "7日間のコーデ。新しい服は、0着。",
+ cl2s: "Colors", cl2: "似合う色を、5回の見比べで。",
+ cl3s: "Before you buy", cl3: "買う前に、クローゼットに聞く。",
+ letter: "服が 足りないんじゃない。 組み合わせが、 見えていない だけ。", letterBy: "— CLOSET.AI 編集部より",
+ closetH: "The Closet", closetS: "01 — 撮る",
+ closetP: "持っている服を、一度だけ撮る。AIが種類と色を読み取って、あなたのクローゼットができあがる。", closetC: "床に並べて1枚撮れば、まとめて登録",
+ r1: "シャツ・Tシャツ", r2: "ボトムス", r3: "ワンピース",
+ closetP2: "14着から、216通り。組み合わせは、AIが全部ためす。", closetC2: "天気・予定・似合う色で選ぶ",
+ weekH: "The Week", weekS: "7 looks / 0 new",
+ days: ["月", "火", "水", "木", "金", "土", "日"], dayEn: ["Mon.", "Tue.", "Wed.", "Thu.", "Fri.", "Sat.", "Sun."],
+ yours: "あなたのクローゼット", total: "今日の出費",
+ colH: "似合う色は、<br>もう持っている。", colP: "スマホで色の布を5回見比べるだけで、16タイプのパーソナルカラーが分かる。手持ちの服を、似合う順に並べかえる。",
+ buyH: "Before You Buy", buyS: "03 — 買う前に",
+ b1: "そのシャツ", b1v: "似た服 2着", b2: "そのニット", b2v: "似た服 1着", b3: "その白シャツ", b3v: "新しく 48通り",
+ verdict: "買う前に、写真を1枚。<em>もう持っている服</em>と、<br>増えるコーデの数を教えてくれる。",
+ backH: "今日から、<br>手持ちの服で。", backS: "アプリは不要。写真はスマホの外に出ません。今だけ無料。", go: "無料ではじめる",
+ photos: "写真：Unsplash —"
+},
+en: {
+ issue: "Issue 01", season: "Winter 2026",
+ cl1s: "This week", cl1: "Seven days of outfits. Zero new clothes.",
+ cl2s: "Colors", cl2: "Your colors, in five comparisons.",
+ cl3s: "Before you buy", cl3: "Ask your closet first.",
+ letter: "You don't need more clothes. You need to see what you already have.", letterBy: "— From the CLOSET.AI desk",
+ closetH: "The Closet", closetS: "01 — Snap",
+ closetP: "Photograph what you own, once. AI reads every piece's type and color and builds your closet.", closetC: "Lay it all out, one photo adds it all",
+ r1: "Shirts & tees", r2: "Bottoms", r3: "Dresses",
+ closetP2: "14 pieces, 216 outfits. AI tries every combination.", closetC2: "Picked for weather, plans and your colors",
+ weekH: "The Week", weekS: "7 looks / 0 new",
+ days: ["Mon.", "Tue.", "Wed.", "Thu.", "Fri.", "Sat.", "Sun."], dayEn: ["Mon.", "Tue.", "Wed.", "Thu.", "Fri.", "Sat.", "Sun."],
+ yours: "Your closet", total: "Spent today",
+ colH: "Your best colors<br>are already here.", colP: "Compare fabric swatches five times on your phone and get your 16-type color profile. Then see your clothes sorted by what suits you.",
+ buyH: "Before You Buy", buyS: "03 — Pause",
+ b1: "That shirt", b1v: "2 similar owned", b2: "That knit", b2v: "1 similar owned", b3: "That white shirt", b3v: "+48 outfits",
+ verdict: "One photo before checkout. It tells you <em>what you already own</em><br>and how many new outfits it really adds.",
+ backH: "Start with<br>what you own.", backS: "No app to install. Photos never leave your phone. Free for now.", go: "Start free",
+ photos: "Photography: Unsplash —"
+}}[L];
+// 1週間：写真・天気・服の名前（写真に写っているものだけを書く）
+const WEEK = [
+ { ph: "1787435906030-f52e34c2b440", pos: "50% 22%", wx: ["12° / くもり", "12° / Cloudy"], items: [["コーデュロイのジャケット", "Corduroy jacket"], ["オリーブのパンツ", "Olive trousers"], ["茶色の靴", "Brown shoes"]] },
+ { ph: "1779400205156-e21b3d8d1e4f", pos: "50% 30%", wx: ["15° / 晴れ", "15° / Sunny"], items: [["黒のロンパース", "Black romper"], ["ハイソックス", "Knee socks"], ["黒の靴", "Black shoes"]] },
+ { ph: "1780566758158-86894dcae8e8", pos: "50% 25%", wx: ["18° / 晴れ", "18° / Clear"], items: [["白のビッグTシャツ", "Oversized white tee"], ["オレンジのパンツ", "Orange trousers"], ["黒のサンダル", "Black sandals"]] },
+ { ph: "1771092358890-0db24db44e56", pos: "50% 22%", wx: ["9° / 雨", "9° / Rain"], items: [["黒のニット", "Black sweater"], ["黒のパンツ", "Black trousers"], ["黒の靴", "Black shoes"]] },
+ { ph: "1780566758417-22c8f59db792", pos: "50% 25%", wx: ["16° / くもり", "16° / Overcast"], items: [["グレーのTシャツ", "Grey tee"], ["デニムのスカート", "Denim skirt"], ["スニーカー", "Sneakers"]] },
+ { ph: "1763750581767-b367bcd6c117", pos: "50% 22%", wx: ["21° / 晴れ", "21° / Sunny"], items: [["黒のTシャツ", "Black tee"], ["黒のショートパンツ", "Black shorts"], ["白のスニーカー", "White sneakers"]] },
+ { ph: "1779400202016-b3b936dd830b", pos: "50% 25%", wx: ["13° / 晴れ", "13° / Fair"], items: [["黒のジャケット", "Black blazer"], ["シアーソックス", "Sheer socks"], ["黒の靴", "Black shoes"]] }
+];
+const CREDITS = [["Ryan H.", "alekseyryan"], ["Or Hakim", "orhakim"], ["Sage Atlas", "sageatlas"], ["ola szkolda", "olaszkolda"], ["Anton K Wibowo", "antonkwibowo"], ["Devin Santiago", "ydcphotography"], ["Praise Judah", "pjayth3kreator"], ["Vooglam Eyewear", "vooglam_official"]];
+const U = (ph, w) => `https://images.unsplash.com/photo-${ph}?auto=format&fit=crop&w=${w}&q=75`;
+const isJa = L === "ja";
+document.querySelectorAll("[data-t]").forEach(e => { const v = T[e.dataset.t]; if (v == null) return; if (e.hasAttribute("data-words")) e.innerHTML = v.split(" ").map(w => `<span class="w">${w}</span>`).join(isJa ? "" : " "); else if (e.hasAttribute("data-html")) e.innerHTML = v; else e.textContent = v; });
+document.querySelectorAll("img[data-ph]").forEach(i => { const w = +i.dataset.w; i.src = U(i.dataset.ph, w); i.srcset = `${U(i.dataset.ph, Math.round(w / 2))} ${Math.round(w / 2)}w, ${U(i.dataset.ph, w)} ${w}w`; i.sizes = "(max-width:700px) 100vw, 60vw"; i.decoding = "async"; });
+document.getElementById("credits").innerHTML = CREDITS.map(([n, u]) => `<a href="https://unsplash.com/@${u}?utm_source=closet_ai&utm_medium=referral" rel="noopener">${n}</a>`).join(", ");
+// 1週間の組み立て
+const wkR = document.querySelector(".wk-r");
+wkR.innerHTML = WEEK.map((d, k) => `<figure${k === 0 ? ' class="on"' : ""}><img src="${U(d.ph, 1000)}" alt="" style="object-position:${d.pos}" decoding="async"><div class="mcred">${d.items.map(it => it[isJa ? 0 : 1]).join(" · ")}<br><b>${T.total} ¥0</b></div></figure>`).join("");
+const figs = [...wkR.children], dayEl = document.querySelector(".day"), wxEl = document.querySelector(".wx"), cred = document.querySelector(".credits"), dots = [...document.querySelectorAll(".dots i")];
+let curDay = -1;
+function setDay(k) {
+  if (k === curDay) return; curDay = k; const d = WEEK[k];
+  figs.forEach((f, i) => { f.classList.toggle("on", i <= k); f.style.transition = "clip-path 1s cubic-bezier(.7,0,.2,1)"; f.style.zIndex = i; });
+  dayEl.innerHTML = isJa ? `${T.days[k]}<i style="font-size:.35em;margin-left:.2em">${T.dayEn[k]}</i>` : `<i>${T.days[k]}</i>`;
+  wxEl.textContent = d.wx[isJa ? 0 : 1];
+  cred.innerHTML = d.items.map(it => `<li><span>${it[isJa ? 0 : 1]}</span><span>${T.yours}</span></li>`).join("") + `<li class="tot"><span>${T.total}</span><span>¥0</span></li>`;
+  dots.forEach((x, i) => x.classList.toggle("on", i <= k));
+}
+setDay(0);
+// 色の見本
+const CH = [["#efe9dc", "Ivory", "アイボリー"], ["#b8946a", "Camel", "キャメル"], ["#2b3550", "Navy", "ネイビー"], ["#6e2430", "Burgundy", "えんじ"]];
+document.querySelector(".chips").innerHTML = CH.map(([c, en, ja], i) => `<div class="chip" style="transition-delay:${i * 120}ms"><i style="background:${c}"></i><b>${isJa ? ja : en}</b><span>${c.toUpperCase()}</span></div>`).join("");
+// スクロールに合わせた動き
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cover = document.getElementById("cover"), mast = cover.querySelector(".mast"), cimg = cover.querySelector(".cphoto img"), lines = [...cover.querySelectorAll(".lines p")];
+const closet = document.getElementById("closet"), track = closet.querySelector(".track");
+const week = document.getElementById("week"), words = [...document.querySelectorAll("#letter .w")], letter = document.getElementById("letter");
+function frame() {
+  const pc = prog(cover);
+  if (!still) { mast.style.transform = `translate3d(0,${-pc * 18}svh,0)`; cimg.style.transform = `scale(${1.12 - pc * 0.12})`; }
+  lines.forEach((l, i) => { const o = clamp(1 - (pc - 0.1 - i * 0.12) / 0.25); l.style.opacity = o; });
+  const lr = letter.getBoundingClientRect(), lp = clamp((innerHeight * 0.85 - lr.top) / (lr.height * 0.7));
+  words.forEach((w, i) => w.classList.toggle("on", lp > (i + 0.5) / words.length || still));
+  const px = prog(closet), max = track.scrollWidth - innerWidth;
+  track.style.transform = `translate3d(${-px * max}px,0,0)`;
+  const pw = prog(week); setDay(Math.min(6, Math.floor(pw * 7)));
+}
+let ticking = false;
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); } }, { passive: true });
+addEventListener("resize", frame); frame();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: 0.25 });
+document.querySelectorAll(".rv,.chip,.tri figure").forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
