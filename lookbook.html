@@ -30,13 +30,13 @@ a{color:inherit}img{display:block;max-width:100%}
 .cphoto{position:absolute;left:50%;bottom:0;width:min(560px,78vw);height:72svh;transform:translateX(-50%);overflow:hidden;z-index:1}
 .cphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform-origin:50% 80%}
 .lines{position:absolute;inset:0;z-index:4;pointer-events:none}
-.lines p{position:absolute;margin:0;font:400 clamp(17px,2vw,26px)/1.25 var(--serif);max-width:15em}
+.lines p{position:absolute;margin:0;font:400 clamp(17px,2vw,26px)/1.35 var(--serif);max-width:15em}.lines p span{word-break:keep-all;overflow-wrap:anywhere}
 .lines p small{display:block;font:500 10px/1.4 "Instrument Sans",var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;color:var(--mute)}
 .l1{left:4vw;top:42svh}.l2{right:4vw;top:52svh;text-align:right}.l3{left:4vw;bottom:8svh}
 @media(max-width:700px){.l1{left:5vw;top:auto;bottom:22svh;background:var(--paper);padding:8px 10px}.l2{display:none}.l3{left:5vw;bottom:6svh;background:var(--paper);padding:8px 10px}.cphoto{width:88vw;height:66svh}}
 /* 手紙 */
-#letter{min-height:120svh;display:grid;place-items:center;padding:20vh 7vw}
-#letter p{margin:0;max-width:16em;text-align:center;font:400 clamp(30px,5.4vw,74px)/1.18 var(--serif);letter-spacing:-.01em}
+#letter{min-height:120svh;display:grid;place-items:center;padding:20vh 7vw}#letter>div{width:100%}
+#letter p{margin:0 auto;max-width:16em;text-align:center;font:400 clamp(30px,5.4vw,74px)/1.18 var(--serif);letter-spacing:-.01em}
 #letter .w{opacity:.12;transition:opacity .5s}#letter .w.on{opacity:1}
 #letter .by{display:block;margin-top:36px;text-align:center;color:var(--mute)}
 /* クローゼット（横に流れる） */
@@ -45,7 +45,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .sechead{display:flex;justify-content:space-between;align-items:end;padding:0 5vw 22px;border-bottom:1px solid var(--line);margin:0 5vw 0 5vw;padding-left:0;padding-right:0}
 .sechead h2{margin:0;font:400 clamp(34px,5vw,64px)/1 var(--serif)}
 .track{display:flex;gap:3vw;padding:28px 5vw 0;will-change:transform}
-.card{flex:none;width:min(62vw,620px)}
+.card{flex:none;width:min(62vw,620px,calc((100svh - 230px)*1.5))}
 .card .ph{aspect-ratio:3/2;overflow:hidden;background:#e9e7e2}.card img{width:100%;height:100%;object-fit:cover}
 .card .cr{display:flex;justify-content:space-between;gap:12px;margin-top:10px;border-top:1px solid var(--ink);padding-top:8px}
 .card .cr span:last-child{color:var(--mute)}
@@ -65,7 +65,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .credits li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .credits li span:last-child{font-family:var(--serif);font-size:17px;font-style:italic}
 .credits li.tot{border-bottom:1px solid var(--ink);font-weight:600}.credits li.tot span:last-child{font-style:normal;font-size:22px}
-.wk-r{position:relative;height:min(78svh,760px)}
+.wk-r{position:relative;height:min(78svh,760px);aspect-ratio:4/5;max-width:100%;justify-self:end}
 .wk-r figure{position:absolute;inset:0;margin:0;overflow:hidden;clip-path:inset(100% 0 0 0);background:#e9e7e2}
 .wk-r figure.on{clip-path:inset(0 0 0 0)}
 .wk-r img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
@@ -120,7 +120,7 @@ footer a{color:var(--mute)}
     <div class="mast"><h1>CLOSET.AI</h1><div class="meta cap"><span data-t="issue"></span><span data-t="season"></span><span>¥0</span></div></div>
     <div class="cphoto"><img data-ph="1776273920158-510b171e936f" data-w="1100" alt=""></div>
     <div class="lines">
-      <p class="l1"><small data-t="cl1s"></small><span data-t="cl1"></span></p>
+      <p class="l1"><small data-t="cl1s"></small><span data-t="cl1" data-html></span></p>
       <p class="l2"><small data-t="cl2s"></small><span data-t="cl2"></span></p>
       <p class="l3"><small data-t="cl3s"></small><span data-t="cl3"></span></p>
     </div>
@@ -185,10 +185,10 @@ document.querySelectorAll(".bar a").forEach(a => a.classList.toggle("on", a.data
 const T = {
 ja: {
  issue: "Issue 01", season: "Winter 2026",
- cl1s: "今週の特集", cl1: "7日間のコーデ。新しい服は、0着。",
+ cl1s: "今週の特集", cl1: "7日間のコーデ。<br>新しい服は、0着。",
  cl2s: "Colors", cl2: "似合う色を、5回の見比べで。",
  cl3s: "Before you buy", cl3: "買う前に、クローゼットに聞く。",
- letter: "服が 足りないんじゃない。 組み合わせが、 見えていない だけ。", letterBy: "— CLOSET.AI 編集部より",
+ letter: "服が足りない|んじゃない。|組み合わせが、|見えていないだけ。", letterBy: "— CLOSET.AI 編集部より",
  closetH: "The Closet", closetS: "01 — 撮る",
  closetP: "持っている服を、一度だけ撮る。AIが種類と色を読み取って、あなたのクローゼットができあがる。", closetC: "床に並べて1枚撮れば、まとめて登録",
  r1: "シャツ・Tシャツ", r2: "ボトムス", r3: "ワンピース",
@@ -205,7 +205,7 @@ ja: {
 },
 en: {
  issue: "Issue 01", season: "Winter 2026",
- cl1s: "This week", cl1: "Seven days of outfits. Zero new clothes.",
+ cl1s: "This week", cl1: "Seven days of outfits.<br>Zero new clothes.",
  cl2s: "Colors", cl2: "Your colors, in five comparisons.",
  cl3s: "Before you buy", cl3: "Ask your closet first.",
  letter: "You don't need more clothes. You need to see what you already have.", letterBy: "— From the CLOSET.AI desk",
@@ -236,7 +236,7 @@ const WEEK = [
 const CREDITS = [["Ryan H.", "alekseyryan"], ["Or Hakim", "orhakim"], ["Sage Atlas", "sageatlas"], ["ola szkolda", "olaszkolda"], ["Anton K Wibowo", "antonkwibowo"], ["Devin Santiago", "ydcphotography"], ["Praise Judah", "pjayth3kreator"], ["Vooglam Eyewear", "vooglam_official"]];
 const U = (ph, w) => `https://images.unsplash.com/photo-${ph}?auto=format&fit=crop&w=${w}&q=75`;
 const isJa = L === "ja";
-document.querySelectorAll("[data-t]").forEach(e => { const v = T[e.dataset.t]; if (v == null) return; if (e.hasAttribute("data-words")) e.innerHTML = v.split(" ").map(w => `<span class="w">${w}</span>`).join(isJa ? "" : " "); else if (e.hasAttribute("data-html")) e.innerHTML = v; else e.textContent = v; });
+document.querySelectorAll("[data-t]").forEach(e => { const v = T[e.dataset.t]; if (v == null) return; if (e.hasAttribute("data-words")) e.innerHTML = isJa ? v.split("|").map(w => `<span class="w" style="display:inline-block">${w}</span>`).join("") : v.split(" ").map(w => `<span class="w">${w}</span>`).join(" "); else if (e.hasAttribute("data-html")) e.innerHTML = v; else e.textContent = v; });
 document.querySelectorAll("img[data-ph]").forEach(i => { const w = +i.dataset.w; i.src = U(i.dataset.ph, w); i.srcset = `${U(i.dataset.ph, Math.round(w / 2))} ${Math.round(w / 2)}w, ${U(i.dataset.ph, w)} ${w}w`; i.sizes = "(max-width:700px) 100vw, 60vw"; i.decoding = "async"; });
 document.getElementById("credits").innerHTML = CREDITS.map(([n, u]) => `<a href="https://unsplash.com/@${u}?utm_source=closet_ai&utm_medium=referral" rel="noopener">${n}</a>`).join(", ");
 // 1週間の組み立て
