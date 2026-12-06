@@ -771,6 +771,47 @@ html.noscroll{overflow:hidden}
 .rxres.pop .mrow{animation:popin .5s cubic-bezier(.2,.9,.3,1.3) both}
 .rxres.pop .mrow:nth-child(1){animation-delay:.2s}.rxres.pop .mrow:nth-child(2){animation-delay:.45s}.rxres.pop .mrow:nth-child(3){animation-delay:.7s}.rxres.pop .mrow:nth-child(4){animation-delay:.95s}.rxres.pop .mrow:nth-child(5){animation-delay:1.2s}
 .rxwait{animation:pulse 1.4s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.45}}
+
+/* スクロールで進む3D（cine） */
+#cine{position:relative;height:1100vh;z-index:1;background:#06070b}
+#cine .cpin{position:sticky;top:0;height:100svh;overflow:hidden}
+#cine canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cine .cfall{display:none}
+#cine.no3d .cfall{display:block;position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#2a2050,#06070b 70%)}
+.ccap{position:absolute;left:0;right:0;top:12%;padding:0 6vw;text-align:center;z-index:3;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform}
+.ccap.low{top:auto;bottom:9%}
+.ccap h2{font:800 clamp(34px,7vw,84px)/1.05 "Zen Kaku Gothic New",Unbounded,sans-serif;margin:0 0 14px;letter-spacing:-.02em;text-shadow:0 6px 40px #000}
+.ccap h2 span{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ccap p{margin:0 auto;max-width:760px;color:#c9cbe0;font-size:clamp(15px,2vw,19px);line-height:1.7;text-shadow:0 2px 18px #000}
+.ccap p.big{color:#fff;font-weight:900;font-size:clamp(24px,4.6vw,52px);line-height:1.25;letter-spacing:-.01em}
+.ccap.cta{top:auto;bottom:12%;pointer-events:auto}
+.ccap.cta .logo{font:800 clamp(44px,10vw,120px)/1 Unbounded,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ccap.cta .row{justify-content:center;margin-top:18px;gap:12px;display:flex;flex-wrap:wrap}.ccap.cta .btn{flex:none;min-width:200px}
+.clabels{position:absolute;inset:0;z-index:2;pointer-events:none}
+.clab{position:absolute;left:0;top:0;opacity:0;transition:opacity .25s}
+.clab.on{opacity:1}
+.clab i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#7cf7ff;box-shadow:0 0 14px #7cf7ff}
+.clab span{position:absolute;left:10px;top:-34px;white-space:nowrap;font:700 12px Inter,"Zen Kaku Gothic New",sans-serif;color:#06070b;background:#7cf7ff;padding:4px 9px;border-radius:8px;box-shadow:0 6px 18px #0008}
+.ccount{position:absolute;left:0;right:0;top:9%;text-align:center;z-index:3;opacity:0;transition:opacity .3s;pointer-events:none}
+.ccount b{display:block;font:800 clamp(64px,14vw,170px)/1 Unbounded,Inter,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 40px #0009)}
+.ccount span{font-weight:800;font-size:clamp(16px,2.4vw,24px);color:#fff}
+.cday{position:absolute;left:0;right:0;top:7%;display:flex;justify-content:center;align-items:baseline;gap:10px;z-index:3;opacity:0;transition:opacity .3s;pointer-events:none}
+.cday span{font:800 clamp(14px,2vw,20px) Unbounded,sans-serif;color:#9aa0b8;letter-spacing:.1em}
+.cday b{font:800 clamp(56px,11vw,130px)/1 Unbounded,Inter,sans-serif;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:2ch;text-align:right}
+.cday em{font:700 clamp(14px,2vw,20px) Inter,sans-serif;font-style:normal;color:#9aa0b8}
+.cstamp{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%) rotate(-8deg) scale(2.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .45s cubic-bezier(.2,1.4,.3,1)}
+.cstamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
+.cstamp b{display:block;white-space:nowrap;font:900 clamp(36px,8vw,96px) "Zen Kaku Gothic New",Unbounded,sans-serif;padding:.15em .45em;border:.12em solid #ff7ad9;border-radius:.3em;color:#ff7ad9;background:#06070bcc;box-shadow:0 0 60px #ff7ad966}
+.caes{position:absolute;left:0;right:0;top:8%;text-align:center;z-index:3;opacity:0;pointer-events:none;transition:opacity .3s}
+.caes.on{opacity:1}.caes.pop b{animation:aespop .6s cubic-bezier(.2,1.3,.3,1) both}
+.caes small{display:block;color:#9aa0b8;font-weight:700;font-size:13px;letter-spacing:.08em}
+.caes b{display:block;font:800 clamp(40px,9vw,110px)/1.05 Unbounded,sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 8px 40px #000}
+.caes em{font-style:normal;font-weight:800;font-size:clamp(16px,2.4vw,24px);background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes aespop{from{opacity:0;transform:scale(1.25);filter:blur(8px)}}
+.chint{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:3;color:#9aa0b8;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.chint i{width:22px;height:34px;border:2px solid #9aa0b8;border-radius:12px;position:relative}.chint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#9aa0b8;animation:chint 1.4s ease-in-out infinite}
+@keyframes chint{50%{transform:translateY(8px);opacity:.3}}
+@media(prefers-reduced-motion:reduce){#cine{height:700vh}}
 </style>
 </head>
 <body>
@@ -785,21 +826,23 @@ html.noscroll{overflow:hidden}
   <div class="lang" role="group" aria-label="Language"><button id="l-ja" aria-pressed="true">日本語</button><button id="l-en" aria-pressed="false">EN</button></div></div>
 </nav>
 
-<section id="hero" aria-label="CLOSET.AI">
-  <div class="pin">
-    <div class="amb" aria-hidden="true"></div>
-    <div class="frame" id="hframe" aria-hidden="true"><img alt="" decoding="async"><div class="hgrid"></div><div class="hscan" id="hscan"></div>
-      <div class="hbox"><b></b></div><div class="hbox"><b></b></div><div class="hbox"><b></b></div><div class="hbox"><b></b></div>
-    </div>
-    <div class="hprods" aria-hidden="true"></div>
-    <div class="hmeter"><small data-t="hRe">手持ちの服で再現</small><b><span id="hmeter">0</span>%</b></div>
-    <div class="hwx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span data-t="hWx">晴れ 16°C ・ 通勤</span></div>
-    <div class="cap" data-a="-1" data-b="0.18"><h2 data-t="cap1" data-html></h2></div>
-    <div class="cap" data-a="0.22" data-b="0.36"><p data-t="cap2" data-html></p></div>
-    <div class="cap" data-a="0.4" data-b="0.54"><p data-t="cap3" data-html></p></div>
-    <div class="cap" data-a="0.6" data-b="0.8"><p data-t="cap3b" data-html></p></div>
-    <div class="cap" data-a="0.84" data-b="2"><p data-t="cap4" data-html></p><a class="btn go" href="#studio" data-go="today" data-t="start">はじめる</a></div>
-    <div class="hint"><i></i><span data-t="hint">スクロール</span></div>
+<section id="cine" aria-label="CLOSET.AI">
+  <div class="cpin">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cfall" aria-hidden="true"></div>
+    <div class="clabels" aria-hidden="true"></div>
+    <div class="ccap" data-a="-1" data-b="0.1"><h2 data-t="cap1" data-html></h2><p data-t="ci1"></p></div>
+    <div class="ccap" data-a="0.14" data-b="0.27"><p class="big" data-t="ci2"></p></div>
+    <div class="ccap" data-a="0.3" data-b="0.4"><p class="big" data-t="ci3" data-html></p></div>
+    <div class="ccap low" data-a="0.42" data-b="0.58"><p class="big" data-t="ci4"></p></div>
+    <div class="ccount" aria-hidden="true"><b>0</b><span data-t="ciCount"></span></div>
+    <div class="ccap low" data-a="0.6" data-b="0.745"><p class="big" data-t="ci5"></p></div>
+    <div class="cday" aria-hidden="true"><span>DAY</span><b>1</b><em>/ 30</em></div>
+    <div class="cstamp" aria-hidden="true"><b data-t="ciStamp"></b></div>
+    <div class="ccap low" data-a="0.765" data-b="0.905"><p class="big" data-t="ci6" data-html></p></div>
+    <div class="caes" aria-hidden="true"></div>
+    <div class="ccap cta" data-a="0.93" data-b="2"><h2 class="logo">CLOSET.AI</h2><p data-t="ci7"></p><div class="row"><a class="btn go" href="#studio" data-go="today" data-t="ciGo">無料ではじめる</a><a class="btn" href="#studio" data-go="remix" data-t="ciRx">憧れコーデを再現</a></div></div>
+    <div class="chint"><i></i><span data-t="hint">スクロール</span></div>
   </div>
 </section>
 
@@ -965,7 +1008,7 @@ html.noscroll{overflow:hidden}
 
 <script src="photos.js"></script>
 <script src="app.js"></script>
-<script src="hero.js"></script>
 <script src="tour.js"></script>
+<script type="module" src="cine.js"></script>
 </body>
 </html>
