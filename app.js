@@ -87,7 +87,7 @@ ja: {
   closet: "クローゼット", name: "名前", nameph: "例：グレーのパーカー", kind: "種類", color: "色", save: "追加する", cancel: "やめる",
   all: "すべて", top: "トップス", outer: "アウター", bottom: "ボトムス", onepiece: "ワンピース", shoes: "靴", acc: "小物",
   tip: "着こなしのコツ", buy: "買い足すなら", thinking: "組み合わせを計算中…", loading: "AIを準備中…（はじめての1回だけ）", tagging: "AIが解析中…",
-  aiFail: "AIを読みこめませんでした。種類を選んで追加してください。", need: "トップスとボトムス（またはワンピース）を1点ずつ以上登録してください。", notCloth: "服が写っていないようです。",
+  ctRun: "背景を消しています（写真はスマホの外に出ません）…", ctDone: "背景を消して、服だけにしました。", aiFail: "AIを読みこめませんでした。種類を選んで追加してください。", need: "トップスとボトムス（またはワンピース）を1点ずつ以上登録してください。", notCloth: "服が写っていないようです。",
   deleted: "削除しました", undo: "元に戻す", full: "保存容量がいっぱいです。古い服を消してください。", sampleTag: "サンプル", aiTag: "AIコーデ", items: "点", del: "削除",
   addPhoto: "写真で追加", addHint: "撮るとAIが種類と色を読み取ります", addText: "文字で追加",
   saveImg: "画像で保存", shareX: "Xでシェア", shareTh: "Threads", shareLine: "LINE", made: "画像を作りました", madeFail: "画像を作れませんでした",
@@ -184,7 +184,7 @@ en: {
   closet: "Closet", name: "Name", nameph: "e.g. grey hoodie", kind: "Type", color: "Color", save: "Add", cancel: "Cancel",
   all: "All", top: "Tops", outer: "Outerwear", bottom: "Bottoms", onepiece: "Dresses", shoes: "Shoes", acc: "Accessories",
   tip: "Styling tip", buy: "Worth adding", thinking: "Working out the best match…", loading: "Getting the AI ready… (first time only)", tagging: "AI is reading it…",
-  aiFail: "The AI couldn't load. Pick the type and add it yourself.", need: "Add at least one top and one bottom (or a dress).", notCloth: "That doesn't look like clothing.",
+  ctRun: "Removing the background (the photo stays on your phone)…", ctDone: "Background removed. Just the piece now.", aiFail: "The AI couldn't load. Pick the type and add it yourself.", need: "Add at least one top and one bottom (or a dress).", notCloth: "That doesn't look like clothing.",
   deleted: "Removed", undo: "Undo", full: "Storage is full. Remove a few items.", sampleTag: "Sample", aiTag: "AI look", items: "items", del: "Remove",
   addPhoto: "Add from photo", addHint: "AI reads the type and color for you", addText: "Add by text",
   saveImg: "Save image", shareX: "Share on X", shareTh: "Threads", shareLine: "LINE", made: "Image ready", madeFail: "Couldn't make the image",
@@ -258,7 +258,7 @@ function bar(pct) { const b = $("bar"); if (pct == null) { b.hidden = true; retu
 
 /* ---------- 服の絵 ---------- */
 function art(i) {
-  if (i.img) return `<img src="${esc(i.img)}" alt="" loading="lazy" data-id="${esc(i.id)}"${i.pos ? ` style="object-position:${esc(i.pos)}"` : ""} onerror="__fb(this)">`;
+  if (i.img) return `<img src="${esc(i.img)}" alt=""${i.cut ? ` class="cut"` : ""} loading="lazy" data-id="${esc(i.id)}"${i.pos ? ` style="object-position:${esc(i.pos)}"` : ""} onerror="__fb(this)">`;
   return svgArt(i);
 }
 window.__fb = el => { const it = byId(el.dataset.id) || (window.__tmpItems || []).find(x => x.id === el.dataset.id); const ph = el.parentElement; if (it && ph) { ph.classList.remove("photo"); el.outerHTML = svgArt(it); } };
@@ -1189,10 +1189,44 @@ async function addPhoto(file) {
     const out = await c(sm.data, labels, { hypothesis_template: "a product photo of {}" });
     const k = keys.find(k => KINDS[k][5] === out[0].label);
     if (!k) { st.items = st.items.filter(i => i !== item); status(t("notCloth")); }
-    else { Object.assign(item, { kind: k, cat: KINDS[k][0], name: autoName(k, sm.color), busy: false }); status(""); fresh.add(item.id); setTimeout(() => fresh.delete(item.id), 5000); vib(15);
+    else { Object.assign(item, { kind: k, cat: KINDS[k][0], name: autoName(k, sm.color), busy: false }); status(""); fresh.add(item.id); cutout(item, sm.data); setTimeout(() => fresh.delete(item.id), 5000); vib(15);
       if (ownCount() >= 10 && !st.cel10) { st.cel10 = dayStr(); setTimeout(() => { status(t("rv10")); const r = $("river"); if (r && !r.hidden) { r.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); setTimeout(() => confetti(r), 500); } }, 400); } }
   } catch (e) { console.warn(e); st.items = st.items.filter(i => i !== item); manual(sm.data, sm.color); status(t("aiFail")); }
   save(); renderCloset();
+}
+
+/* ---------- 背景を消す（スマホの中で動くAI。写真はどこにも送らない） ---------- */
+const BGM = "onnx-community/ormbg-ONNX"; // Apache-2.0、約44MB（uint8）
+let bgp = null, bgBusy = Promise.resolve();
+async function loadBg() {
+  if (!bgp) bgp = (async () => { const tf = await import(LIB); tf.env.allowLocalModels = false; return tf.pipeline("background-removal", BGM, { dtype: "uint8" }); })();
+  try { return await bgp; } catch (e) { bgp = null; throw e; }
+}
+function cutCanvas(src) {
+  // 透けている所をけずって、服のまわりに少しだけ余白を残す
+  const W = src.width, H = src.height, d = src.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1, solid = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 40) { solid++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const frac = solid / (W * H);
+  if (x1 < 0 || frac < 0.04 || frac > 0.97) return null; // 服が見つからない・全部が服 → 元の写真のまま
+  const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.06); x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(W - 1, x1 + pad); y1 = Math.min(H - 1, y1 + pad);
+  const k = Math.min(1, 360 / Math.max(x1 - x0 + 1, y1 - y0 + 1)), c = document.createElement("canvas");
+  c.width = Math.round((x1 - x0 + 1) * k); c.height = Math.round((y1 - y0 + 1) * k);
+  c.getContext("2d").drawImage(src, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 0, 0, c.width, c.height);
+  let url = c.toDataURL("image/webp", 0.86); if (!url.startsWith("data:image/webp")) url = c.toDataURL("image/png");
+  return url.length < 240000 ? url : null; // 大きすぎると保存できなくなるので、そのときは使わない
+}
+function cutout(item, data) {
+  bgBusy = bgBusy.then(async () => {
+    if (!byId(item.id)) return;
+    status(t("ctRun"));
+    try {
+      const seg = await loadBg(), out = await seg(data), im = Array.isArray(out) ? out[0] : out;
+      const url = cutCanvas(im.toCanvas());
+      const live = byId(item.id);
+      if (url && live) { live.img = url; live.cut = true; save(); renderCloset(); status(t("ctDone")); vib(10); } else status("");
+    } catch (e) { console.warn("cutout", e); status(""); }
+  });
 }
 
 /* ---------- 憧れコーデ再現 ---------- */
