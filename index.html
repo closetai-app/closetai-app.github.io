@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{if(location.hash||location.search)return;var s=JSON.parse(localStorage.getItem("closet.v5")||"null");if(s&&s.items&&s.items.some(function(i){return String(i.id).charAt(0)==="u"}))return;location.replace("lookbook.html")}catch(e){}})()</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CLOSET.AI｜手持ちの服でAIコーデ</title>
 <meta name="description" content="手持ちの服を撮るだけで、天気と予定に合わせたコーデをAIが提案。AI outfits from the clothes you already own: daily picks for your weather, personal color test and more. Free.">
@@ -814,6 +816,43 @@ html.noscroll{overflow:hidden}
 @keyframes chint{50%{transform:translateY(8px);opacity:.3}}
 @media(prefers-reduced-motion:reduce){#cine{height:700vh}}
 </style>
+<style id="ed">
+/* 誌面スタイル（A案）：紙の色・黒の文字・明朝の見出し。光るグラデーションはやめる */
+:root{color-scheme:light;--bg:#f2f0eb;--ink:#141414;--mute:#5f5b53;--line:rgba(20,20,20,.16);--glass:#fbfaf7;--holo:linear-gradient(#141414,#141414);--paper:#f2f0eb}
+#show,.bulkov,.gtip,.gsheet>*,#cine,#tour,#outro{color-scheme:dark;--bg:#06070b;--ink:#f2f4ff;--mute:#9aa1bb;--line:rgba(255,255,255,.11);--glass:rgba(255,255,255,.045);--holo:linear-gradient(110deg,#7cf7ff 0%,#a99bff 35%,#ff7ad9 68%,#e4ff6b 100%)}
+#cine,#tour,#outro,.aurora,.grid-bg{display:none!important}
+body{font-family:"Zen Kaku Gothic New","Instrument Sans",system-ui,sans-serif}
+#studio h1,#studio h2,#studio h3,.dxname,.pcname,.slhead{font-family:"Shippori Mincho","Instrument Serif",serif!important;font-weight:500!important;letter-spacing:0!important}
+#studio h1 span,.cap span,.note b,.plus,.stnum b,.rtot b,.rxscore b,.hmeter b,.pill.rate b,.slscore b,.tchip b{font-family:"Instrument Serif","Shippori Mincho",serif!important;font-weight:400!important}
+.logo b{background:#141414;box-shadow:none;border-radius:2px}
+.glass,.tile,.card,.rvc,.lookcard,.drape,.pccard,.freetag,.bulktile{background:#fbfaf7!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:4px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card .ph,.tile .ph,.dthumbs .ph,.mini .ph,.chlook .ph,.rvc .ph,.cell .ph,.wopen .ph,.pkd .dthumbs .ph,.pki .ph,.lday.on .ph,.byph,.hprod{background:#e6e2da!important;border-radius:2px!important;box-shadow:none!important}
+.tile.fresh,.reel.hit,.hprod.hit,.moc.on,.bkfly.go,.chlook .it.cand .ph{box-shadow:none!important;border-color:#141414!important;outline-color:#141414!important}
+.tile.busy .ph::after,.byph .scanl{background:#141414!important;box-shadow:none!important}
+.btn,.pill,.tabs button,.lang button{border-radius:2px!important}
+.btn.go,.pill.ai,.nudge .nico,.card.locked .lk,.bnav .snap i,.stlist button.ok i,.insteps li>i,.shfree{background:#141414!important;color:#f2f0eb!important;box-shadow:none!important;animation:none!important}
+.tabs,.lang{border-radius:2px!important;background:transparent!important}
+.lang button.on,.tabs button.on,.tabs .on{background:#141414!important;color:#f2f0eb!important}
+nav.top{background:rgba(242,240,235,.92)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:1px solid var(--line)}
+.bnav{background:#f2f0eb!important;border:0!important;border-top:1px solid #141414!important;border-radius:0!important;left:0!important;right:0!important;bottom:0!important;padding-bottom:env(safe-area-inset-bottom)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.bnav .snap i{border-radius:50%!important}
+.help{background:transparent!important}
+.lookcard span{background:linear-gradient(#0000,#141414cc)!important}
+.chdot{background:#141414!important}
+input,select,textarea{background:#fff!important;color:#141414!important;border:1px solid var(--line)!important;border-radius:2px!important}
+::selection{background:#141414;color:#f2f0eb}
+.why,.card p,.lbl,.addtile,nav.top .links a,.hint,.wxnow,.taprow button,.credits a,.tstep p,.freetag span,.chlook .it.cand span{color:var(--mute)!important}
+.card p{color:var(--ink)!important}
+.note,.dxstats>div,.amb,.mrow,.rate,.taprow button,.addtile{background:#fbfaf7!important;border:1px solid var(--line)!important;border-radius:2px!important;box-shadow:none!important}
+.bnav button,.bnav a{color:var(--mute)!important}.bnav button[aria-current=page]{color:var(--ink)!important;font-weight:500}
+.streak,.sampnote,.note.warn b{color:#7a4f00!important}.streak{background:#f6ead2!important}.streak b{color:#7a4f00!important}
+.mrow .pc.low,.bystats .warn b,.ovcats .zero b{color:#a3261e!important}
+.reel{background:#e6e2da!important;border-color:var(--line)!important}.reel::after{background:none!important}.rlab{color:var(--ink)!important}
+.sw.night,.sw.color{background:#141414!important}
+main#studio{padding-top:76px}
+.bnav [aria-current=page] svg,.bnav [aria-current=page] i{color:var(--ink)!important;stroke:currentColor}
+.dxcard::before{display:none!important}
+</style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1010,6 +1049,5 @@ html.noscroll{overflow:hidden}
 <script src="photos.js"></script>
 <script src="app.js"></script>
 <script src="tour.js"></script>
-<script type="module" src="cine.js"></script>
 </body>
 </html>
