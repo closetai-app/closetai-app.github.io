@@ -455,6 +455,7 @@ function renderLook(anim) {
 }
 const fmtDay = iso => { const d = new Date(iso + "T12:00:00"); return ja() ? `${d.getMonth() + 1}/${d.getDate()}（${t("dows")[d.getDay()]}）` : `${t("dows")[d.getDay()]} ${d.getMonth() + 1}/${d.getDate()}`; };
 function gen(again, quiet) {
+  if (!quiet) track(again ? "look-again" : "look");
   const has = c => st.items.some(i => i.cat === c && !i.busy);
   if (!(has("onepiece") || (has("top") && has("bottom")))) { status(t("need")); return; }
   $("gen").disabled = $("again").disabled = true; status(t("thinking")); $("stage").classList.add("busy");
@@ -1125,6 +1126,7 @@ async function studioSave() {
 }
 
 async function share(what, how) {
+  track("share-" + what);
   const url = location.origin + location.pathname, text = shareText(what);
   if (how === "x") return void window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank", "noopener");
   if (how === "th") return void window.open(`https://www.threads.net/intent/post?text=${encodeURIComponent(text + " " + url)}`, "_blank", "noopener");
@@ -1189,11 +1191,14 @@ async function addPhoto(file) {
     const out = await c(sm.data, labels, { hypothesis_template: "a product photo of {}" });
     const k = keys.find(k => KINDS[k][5] === out[0].label);
     if (!k) { st.items = st.items.filter(i => i !== item); status(t("notCloth")); }
-    else { Object.assign(item, { kind: k, cat: KINDS[k][0], name: autoName(k, sm.color), busy: false }); status(""); fresh.add(item.id); cutout(item, sm.data); setTimeout(() => fresh.delete(item.id), 5000); vib(15);
+    else { Object.assign(item, { kind: k, cat: KINDS[k][0], name: autoName(k, sm.color), busy: false }); status(""); fresh.add(item.id); cutout(item, sm.data); track("add-photo"); setTimeout(() => fresh.delete(item.id), 5000); vib(15);
       if (ownCount() >= 10 && !st.cel10) { st.cel10 = dayStr(); setTimeout(() => { status(t("rv10")); const r = $("river"); if (r && !r.hidden) { r.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); setTimeout(() => confetti(r), 500); } }, 400); } }
   } catch (e) { console.warn(e); st.items = st.items.filter(i => i !== item); manual(sm.data, sm.color); status(t("aiFail")); }
   save(); renderCloset();
 }
+
+/* ---------- 使われた回数を数える（GoatCounter。写真・服の中身・名前は送らない。ボタンを押した回数だけ） ---------- */
+function track(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "app/" + name, title: name, event: true }); } catch (e) {} }
 
 /* ---------- 背景を消す（スマホの中で動くAI。写真はどこにも送らない） ---------- */
 const BGM = "onnx-community/ormbg-ONNX"; // Apache-2.0、約44MB（uint8）
@@ -1431,6 +1436,7 @@ function buyEval(c) {
 }
 function buyRun(anim) { if (!buyC || buyC.busy) return renderBuy(); buyC.name = autoName(buyC.kind, buyC.color); buyR = buyEval(buyC); renderBuy(anim); }
 async function buyUpload(file) {
+  track("buy-check");
   let sm; try { sm = await shrink(file); } catch (e) { status(t("aiFail")); return; }
   buyC = { id: "cand", kind: "tshirt", cat: "top", color: sm.color, img: sm.data, busy: true }; buyR = null; renderBuy();
   try {
@@ -2374,7 +2380,7 @@ function spinLook() {
 let showOn = false, showRun = 0, showTimers = [], showKind = "intro";
 const shWait = ms => new Promise(res => showTimers.push(setTimeout(res, ms)));
 function openShow(kind = "intro") {
-  if (showOn) return; showKind = kind;
+  if (showOn) return; showKind = kind; track("show-" + kind);
   const has = c => st.items.some(i => i.cat === c && !i.busy);
   if (riverItems().length < 3 || !(has("onepiece") || (has("top") && has("bottom")))) { status(t("need")); return; }
   showOn = true;
@@ -2536,7 +2542,7 @@ function renderBulk() {
 }
 function closeBulk() { const ov = $("bulk"); if (ov) ov.remove(); if (bulk) URL.revokeObjectURL(bulk.url); bulk = null; document.documentElement.classList.remove("noscroll"); }
 async function runBulk() {
-  const B = bulk; if (!B) return;
+  const B = bulk; if (!B) return; track("bulk");
   const onB = B.boxes.filter(b => b.on), picks = onB.map(b => cropTo(B.img, b)), card = $("bulk") && $("bulk").querySelector(".bkcard");
   if (card) { card.querySelectorAll("button").forEach(b => { b.disabled = true; }); await flyCrops(card, onB, picks); }
   closeBulk(); $("rack").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
