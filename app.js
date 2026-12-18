@@ -646,13 +646,13 @@ function renderPC(anim) {
 }
 
 /* ---------- 有料：くわしい診断パック（16タイプ） ---------- */
-// 売り場のURL：保護者の方が売り場を作ったら、ここに入れる（空のあいだは「準備中」）
+// 売り場が決まったら、このURLだけ入れる
 const BUY_URL = "";
 const PLUS_PRICE = "¥480";
 // 解除コードは、元の文字をここには書かず、確かめるための値（ハッシュ）だけを置く
 const PLUS_HASHES = new Set(["e74dfe216032c72ab4148d6bdede8eaf", "c2aaabd040344c226948c4deaf9b66bd", "d8f1ca8d33e85d4f5ff88bc9c112b51c", "1f00e140b9b853108884a844c28d7f3f", "f7223a5200cf0cc8c5e21b7e5832381c", "ac43a86ad88f972eb80785d7bdbe6835", "0d0d622c34925ec4b2035634d42c7ea0", "4f51ad994781aac70054aa044f5b2515", "64391f2069f68ec996ca566561d3fbc4", "43a96077f6465978ed124e67bf0dfb63", "8f7db46f6f275cb8441ecb5b0b4d2c41", "3f894483f958322cce12fcf890955140", "f6b26e4f9d3b529ccd1ee35d1af0e389", "164cbd8274327e7d69fe57522ca6e9e1", "40673950f033fea5115040afa3607063", "bd6cea20ffaa41e4c213fa05914f3242", "cfab587720865390f67b1642bce3f650", "e32a8b4e01b969128466c19515c19911", "95eb8693ff9828ba6f6aec596f4bab53", "033f2e4c2413c4313ee3062ed8a98a84", "7b278ad5fd5c7002a729f67d65075fa6", "619d59a8520ba9be10d47db98453d1f5", "9ce8750131752d713e202aae671c644c", "1a4b46fea32f5e114d8c504f397ad80d", "28cb49dba913dd8aacf5cf0aedda1530", "341f9f1620e774a4721ea208e278982b", "60d1d7653fb038f1bc69c87dd1de47ee", "b59ab7e272691ca3f1830cd32fc50e28", "70db1a5bf22f549213af702479c49e19", "e1d21cb32d256679eac57982ac4a73c0", "2db877cac9385cd4db61da4d8ac5e0d2", "eb437e4507cb7e2fbb6c42a72b31d2d5", "7c833d085a627bf26a6b302ca5044cc7", "18f11a0073db028ac31b9e8b05c55036", "79b7e1f3d13f018c02670e6e024a7ac3", "b7df0742c4fd26aaa95687c89d5f6575", "1ba0e1c98d2040524b99a368e57bf74c", "2755bba0f64d5204410a62364831ca77", "e1dee6ca8a069e161d903b288c5ea755", "b5efc4a431ee3bd1b04429f1675f8a91", "5242d601903dbb502681bf4f4538cabb", "d7a06ebe01a66ebdf478cb9874cc3562", "e597551844354cab453a1274be97fb26", "4d803cc86ea51ca0d13ea5da200a43b9", "335226656a58a15ead8cf4792afe4df7", "72ad96f20c7cd6f78eb47ad2313bb68e", "9e12b133c247d3849897d0d1531c67d2", "73c52ea9e589ee57d81aabb71fbeb0cf", "86164c48d7cfa88069c60ae47c5e5bfe", "d644a364e6d97afa56af25f5252a3861", "4d23dbdec669ed5289caf04a096ddf9d", "874e7bfebdfbb1769ccaba9aa2534f9d", "1cd40b0af3ed371adba97bd77fe8e28e", "4fe89fbf6410c73d2dee999790fbe012", "dfa22fd31c3cd121ca19c2340d976809", "665d1d5da3e2a362ab5a666061c8fa06", "9aaf15f1a20b0e77a538b7e24677a80e", "f5130cb3bdc379e8adb9f7f90565bd20", "a9f32cfa7de2c1fb57582a44370b7a4c", "c55226cc4651455be4ab21f8ed4bb95f"]);
 // 先行公開：今はだれでも無料。この期間に使った人は、有料になったあともずっと無料（st.early）
-const FREE_PERIOD = true;
+const FREE_PERIOD = !BUY_URL;
 const isPlus = () => !!st.plus || !!st.early || FREE_PERIOD;
 function markEarly() { if (FREE_PERIOD && !st.early) { st.early = { at: dayStr() }; save(); } }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 32); }
@@ -725,7 +725,7 @@ function renderPlus(anim) {
   const J = ja(); box.hidden = !st.pc; if (!st.pc) return;
   box.className = "pccard plcard glass" + (anim ? " pop" : "");
   if (FREE_PERIOD || st.early) markEarly();
-  const freeTag = st.plus ? "" : `<div class="freetag"><b>${t("frFree")}</b><span>${t("frFreeP").replace("{p}", PLUS_PRICE)}</span></div>`;
+  const freeTag = st.plus ? "" : `<div class="freetag"><b>${t("frFree")}</b><span>${t("frFreeP").replace("{p}", PLUS_PRICE)}</span>${!BUY_URL ? `<div class="row"><button class="btn go" type="button" data-pl="buy">${t("plSoon")}</button></div>` : ""}</div>`;
   // 1. まだ買っていない：中身の紹介と、見本
   if (!isPlus()) {
     const S = SEASONS[st.pc];
@@ -2710,7 +2710,7 @@ $("pcout").addEventListener("click", e => {
 $("plusout").addEventListener("click", async e => {
   const v = e.target.closest("[data-plv]"); if (v) { if (px) plusChoose(+v.dataset.plv); return; }
   const b = e.target.closest("[data-pl]"); if (!b) return; const k = b.dataset.pl;
-  if (k === "buy") { if (BUY_URL) open(BUY_URL, "_blank", "noopener"); else status(t("plSoonMsg")); }
+  if (k === "buy") { track("diagnosis-purchase"); if (BUY_URL) open(BUY_URL, "_blank", "noopener"); else status(t("plSoonMsg")); }
   else if (k === "code") { $("plcode").hidden = false; $("plin").focus(); }
   else if (k === "redeem") { b.disabled = true; const ok = await redeem($("plin").value); b.disabled = false; if (ok) { status(t("plThanks")); renderPlus(true); renderStarter(); } else status(t("plBad")); }
   else if (k === "quit") { px = null; renderPlus(); } else if (k === "selfie") $("plself").click(); else if (k === "photo") $("plfile").click(); else if (k === "quiz") plusStart();
@@ -2773,6 +2773,7 @@ $("stage").addEventListener("pointerleave", () => { const g = $("rig"); if (g) {
 if (st.look && !st.look.ids.some(byId)) st.look = null;
 st.items = st.items.filter(i => !i.busy);
 if (st.days && st.days[0]) { const today = new Date().toISOString().slice(0, 10); wxToday = st.days.find(d => d.date === today) || null; }
+if (FREE_PERIOD) markEarly();
 setTab(st.tab || "today");
 all(true);
 if (st.loc) applyLocation(st.loc).catch(() => {});
